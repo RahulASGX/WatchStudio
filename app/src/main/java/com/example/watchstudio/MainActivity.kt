@@ -67,5 +67,6 @@ class MainActivity : Activity() {
             }
         }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = 24 })
         setContentView(root)
+        applyEdgeToEdge(root)
     }
 }
