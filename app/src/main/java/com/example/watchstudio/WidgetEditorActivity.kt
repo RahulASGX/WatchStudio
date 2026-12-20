@@ -215,7 +215,7 @@ class WidgetEditorActivity : Activity() {
         val index = selectedIndex()
         if (index < 0) return
         try {
-            val values = propertyFields.map { it.text.toFloat() }
+            val values = propertyFields.map { it.text.toString().toFloat() }
             val foreground = parseColor(colorField.text.toString(), elements[index].foreground)
             require(values.all { it.isFinite() } && values[2] > 0f && values[3] > 0f) {
                 "Enter finite values and positive width and height."
