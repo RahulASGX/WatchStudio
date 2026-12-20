@@ -1,7 +1,7 @@
 package com.example.watchstudio
 
 import android.app.Activity
-import android.content.ComponentName
+import android.content.Intent
 import android.widget.Toast
 import android.graphics.Color
 import android.os.Bundle
@@ -61,11 +61,19 @@ class MainActivity : Activity() {
             setLineSpacing(7f, 1f)
         })
         root.addView(Button(this).apply {
+            text = "CREATE A WIDGET"
+            setOnClickListener {
+                startActivity(Intent(this@MainActivity, WidgetEditorActivity::class.java))
+            }
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+            topMargin = 24
+        })
+        root.addView(Button(this).apply {
             text = "OPEN WIDGET PICKER"
             setOnClickListener {
                 Toast.makeText(this@MainActivity, "Long-press your home screen, choose Widgets, then select Watch Studio.", Toast.LENGTH_LONG).show()
             }
-        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = 24 })
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = 10 })
         setContentView(root)
         applyEdgeToEdge(root)
     }
